@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poll Rooms — Create Real-Time Polls</title>
+  <meta name="description" content="Create polls, share links, and see votes update in real time." />
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗳️</text></svg>" />
+</head>
+<body>
+  <div class="container">
+    <!-- Brand -->
+    <header class="brand">
+      <div class="brand-logo">Poll Rooms</div>
+      <p class="brand-tagline">Create a poll. Share the link. See results live.</p>
+    </header>
+
+    <!-- Create Poll Card -->
+    <div class="card" id="createCard">
+      <div class="form-group">
+        <label for="question">Your Question</label>
+        <input
+          type="text"
+          id="question"
+          placeholder="What should we have for lunch?"
+          maxlength="500"
+          autofocus
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Options</label>
+        <div id="optionsContainer">
+          <div class="option-row">
+            <input type="text" class="option-input" placeholder="Option 1" maxlength="200" />
+          </div>
+          <div class="option-row">
+            <input type="text" class="option-input" placeholder="Option 2" maxlength="200" />
+          </div>
+        </div>
+        <button class="btn btn-ghost" id="addOptionBtn" type="button">+ Add option</button>
+      </div>
+
+      <button class="btn btn-primary btn-block" id="createBtn" type="button">
+        Create Poll
+      </button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      Built with ♥ — Real-time polls powered by WebSockets
+    </footer>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

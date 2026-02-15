@@ -1,0 +1,16 @@
+{
+  "name": "poll-rooms",
+  "version": "1.0.0",
+  "description": "Real-Time Poll Rooms — create polls, share links, vote with live results",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.0.0",
+    "express": "^4.21.0",
+    "socket.io": "^4.7.5",
+    "uuid": "^9.0.1"
+  }
+}

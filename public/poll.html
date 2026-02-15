@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Poll — Poll Rooms</title>
+    <meta name="description" content="Vote on this poll and see real-time results." />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗳️</text></svg>" />
+</head>
+
+<body>
+    <div class="container">
+        <!-- Brand (small) -->
+        <header class="brand" style="margin-bottom: 1.5rem;">
+            <a href="/" style="text-decoration:none">
+                <div class="brand-logo" style="font-size: 1.6rem;">Poll Rooms</div>
+            </a>
+        </header>
+
+        <!-- Loading state -->
+        <div class="card" id="loadingState">
+            <div class="state-message">
+                <div class="spinner" style="width:36px;height:36px;border-width:3px;margin:0 auto 1rem;"></div>
+                <p>Loading poll...</p>
+            </div>
+        </div>
+
+        <!-- Error state (hidden) -->
+        <div class="card" id="errorState" style="display:none;">
+            <div class="state-message">
+                <div class="state-message-icon">😕</div>
+                <h2>Poll Not Found</h2>
+                <p>This poll doesn't exist or the link is invalid.</p>
+                <a href="/" class="btn btn-primary">Create a New Poll</a>
+            </div>
+        </div>
+
+        <!-- Poll content (hidden until loaded) -->
+        <div id="pollContent" style="display:none;">
+            <!-- Poll card -->
+            <div class="card">
+                <div class="poll-header">
+                    <div>
+                        <h1 class="poll-question" id="pollQuestion"></h1>
+                        <p class="poll-meta" id="pollMeta"></p>
+                    </div>
+                    <div class="live-indicator">
+                        <span class="live-dot"></span> Live
+                    </div>
+                </div>
+
+                <!-- Voted badge (hidden until voted) -->
+                <div class="voted-badge" id="votedBadge" style="display:none;">
+                    ✓ You've voted
+                </div>
+
+                <!-- Options -->
+                <div id="optionsList"></div>
+
+                <!-- Submit button (hidden after voting) -->
+                <div class="vote-actions" id="voteActions">
+                    <button class="btn btn-primary btn-block" id="submitVoteBtn" disabled>
+                        Cast Your Vote
+                    </button>
+                </div>
+
+                <!-- Total votes -->
+                <div class="total-votes">
+                    <strong id="totalVotes">0</strong> total votes
+                </div>
+            </div>
+
+            <!-- Share card -->
+            <div class="card">
+                <label>Share this poll</label>
+                <div class="share-bar">
+                    <input type="text" id="shareUrl" readonly />
+                    <button class="btn-copy" id="copyBtn">Copy</button>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <a href="/">← Create a new poll</a>
+        </footer>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/poll.js"></script>
+</body>
+
+</html>
